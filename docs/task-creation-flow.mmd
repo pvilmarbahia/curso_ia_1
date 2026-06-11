@@ -1,0 +1,54 @@
+flowchart TD
+  A([Entrada a la app]) --> B[TaskDashboardPage]
+  B --> C{Hay tareas?}
+  C -->|No| D[TaskEmptyState]
+  C -->|Si| E[TaskListSection]
+  D --> F[Boton: Crear tarea]
+  E --> F
+  F --> G[TaskFormPanel abierto]
+
+  G --> H[Campo: titulo]
+  G --> I[Campo: descripcion]
+  H --> J{Formulario minimo valido?}
+  I --> J
+  J -->|No| K[Mostrar errores en TextField]
+  K --> G
+  J -->|Si| L[Boton: Sugerir ICE con IA]
+
+  L --> M[Estado loading en boton y panel IA]
+  M --> N[Solicitud a AIService]
+  N --> O{Respuesta valida?}
+  O -->|No| P[Alert: no se pudo sugerir ICE]
+  P --> Q[Edicion manual disponible]
+  O -->|Si| R[AiSuggestionPanel]
+
+  R --> S[Mostrar Impact, Confidence, Ease]
+  R --> T[Mostrar iceScore]
+  R --> U[Mostrar justificacion IA]
+  S --> V{Usuario acepta sugerencia?}
+  T --> V
+  U --> V
+
+  V -->|Edita valores| W[IceFieldsGroup]
+  W --> X[Recalcular iceScore]
+  X --> Y[Boton: Confirmar tarea]
+  V -->|Acepta valores| Y
+  Q --> W
+
+  Y --> Z{Datos validos?}
+  Z -->|No| AA[Errores de validacion]
+  AA --> G
+  Z -->|Si| AB[Crear Task]
+  AB --> AC[TaskConfirmedSummary]
+  AC --> AD[TaskListSection actualizada]
+  AD --> AE([Fin del flujo])
+
+  classDef screen fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;
+  classDef action fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
+  classDef error fill:#ffebee,stroke:#c62828,color:#7f0000;
+  classDef decision fill:#fff8e1,stroke:#f9a825,color:#5d4037;
+
+  class B,D,E,G,R,AC,AD screen;
+  class F,L,Y,AB action;
+  class K,P,AA error;
+  class C,J,O,V,Z decision;

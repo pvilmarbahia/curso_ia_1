@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Pantallas principales del Gestor de Tareas ICE</title>
+  <desc id="desc">Wireframe visual basado en Material UI con dashboard, lista de tareas, formulario, panel de sugerencia ICE y resumen de tarea confirmada.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .bg{fill:#f6f8fb}
+      .surface{fill:#ffffff;stroke:#d6dce5;stroke-width:1;filter:url(#shadow)}
+      .surface-flat{fill:#ffffff;stroke:#d6dce5;stroke-width:1}
+      .appbar{fill:#1976d2}
+      .primary{fill:#1976d2}
+      .primary-light{fill:#e3f2fd}
+      .success{fill:#2e7d32}
+      .success-light{fill:#e8f5e9}
+      .warning{fill:#ed6c02}
+      .warning-light{fill:#fff3e0}
+      .error-light{fill:#ffebee}
+      .text{fill:#263238;font-family:Roboto,Arial,sans-serif}
+      .muted{fill:#607d8b;font-family:Roboto,Arial,sans-serif}
+      .white{fill:#ffffff;font-family:Roboto,Arial,sans-serif}
+      .tiny{font-size:12px}
+      .small{font-size:14px}
+      .body{font-size:16px}
+      .title{font-size:22px;font-weight:700}
+      .h2{font-size:18px;font-weight:700}
+      .label{font-size:13px;font-weight:700}
+      .chip{fill:#eef2f6;stroke:#ccd5df;stroke-width:1}
+      .line{stroke:#d6dce5;stroke-width:1}
+      .input{fill:#ffffff;stroke:#b0bec5;stroke-width:1}
+      .button-text{font-size:13px;font-weight:700}
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="1080"/>
+  <text class="text title" x="56" y="56">Gestor de Tareas ICE - estructura visual MUI</text>
+  <text class="muted body" x="56" y="82">Pantallas y estados principales para implementar en React + TypeScript + Material UI.</text>
+
+  <!-- Screen 1: main layout and task list -->
+  <g transform="translate(56 120)">
+    <text class="text h2" x="0" y="-18">1. TaskDashboardPage</text>
+    <rect class="surface" x="0" y="0" width="620" height="400" rx="8"/>
+    <rect class="appbar" x="0" y="0" width="620" height="56" rx="8"/>
+    <rect class="appbar" x="0" y="44" width="620" height="12"/>
+    <text class="white h2" x="24" y="36">Gestor de Tareas ICE</text>
+    <rect class="primary-light" x="456" y="14" width="140" height="30" rx="15"/>
+    <text class="text button-text" x="482" y="34">+ Crear tarea</text>
+
+    <rect class="surface-flat" x="24" y="84" width="572" height="64" rx="8"/>
+    <text class="text h2" x="44" y="111">Tareas prioritarias</text>
+    <text class="muted small" x="44" y="133">Ordena por ICE para decidir el siguiente paso.</text>
+    <rect class="input" x="430" y="100" width="142" height="32" rx="4"/>
+    <text class="muted tiny" x="446" y="121">Mayor ICE</text>
+
+    <g transform="translate(24 172)">
+      <rect class="surface-flat" x="0" y="0" width="572" height="70" rx="8"/>
+      <circle class="primary-light" cx="32" cy="35" r="18"/>
+      <text class="primary label" x="23" y="40">ICE</text>
+      <text class="text body" x="68" y="27">Preparar presentacion del curso</text>
+      <text class="muted small" x="68" y="50">Impact 8 - Confidence 7 - Ease 6</text>
+      <rect class="success-light" x="424" y="20" width="70" height="28" rx="14"/>
+      <text class="success label" x="443" y="39">336</text>
+      <circle class="chip" cx="532" cy="34" r="14"/>
+      <text class="muted tiny" x="524" y="38">OK</text>
+    </g>
+
+    <g transform="translate(24 258)">
+      <rect class="surface-flat" x="0" y="0" width="572" height="70" rx="8"/>
+      <circle class="warning-light" cx="32" cy="35" r="18"/>
+      <text class="warning label" x="23" y="40">ICE</text>
+      <text class="text body" x="68" y="27">Revisar ejercicios practicos</text>
+      <text class="muted small" x="68" y="50">Impact 6 - Confidence 8 - Ease 7</text>
+      <rect class="warning-light" x="424" y="20" width="70" height="28" rx="14"/>
+      <text class="warning label" x="443" y="39">336</text>
+      <circle class="chip" cx="532" cy="34" r="14"/>
+      <text class="muted small" x="528" y="39">...</text>
+    </g>
+
+    <rect class="primary" x="516" y="336" width="56" height="56" rx="28"/>
+    <text class="white title" x="536" y="372">+</text>
+  </g>
+
+  <!-- Screen 2: creation form -->
+  <g transform="translate(764 120)">
+    <text class="text h2" x="0" y="-18">2. TaskFormPanel</text>
+    <rect class="surface" x="0" y="0" width="620" height="400" rx="8"/>
+    <text class="text h2" x="28" y="40">Nueva tarea</text>
+    <text class="muted small" x="28" y="64">Introduce la tarea y pide una sugerencia ICE.</text>
+
+    <rect class="input" x="28" y="94" width="564" height="52" rx="4"/>
+    <text class="muted tiny" x="44" y="114">Titulo</text>
+    <text class="text body" x="44" y="137">Preparar presentacion del curso</text>
+
+    <rect class="input" x="28" y="166" width="564" height="86" rx="4"/>
+    <text class="muted tiny" x="44" y="186">Descripcion</text>
+    <text class="text small" x="44" y="211">Crear una presentacion introductoria sobre componentes</text>
+    <text class="text small" x="44" y="232">en React para estudiantes del curso.</text>
+
+    <text class="text label" x="28" y="284">Valores ICE</text>
+    <rect class="input" x="28" y="302" width="160" height="52" rx="4"/>
+    <text class="muted tiny" x="44" y="322">Impact</text>
+    <text class="text body" x="44" y="344">8</text>
+    <rect class="input" x="228" y="302" width="160" height="52" rx="4"/>
+    <text class="muted tiny" x="244" y="322">Confidence</text>
+    <text class="text body" x="244" y="344">7</text>
+    <rect class="input" x="428" y="302" width="164" height="52" rx="4"/>
+    <text class="muted tiny" x="444" y="322">Ease</text>
+    <text class="text body" x="444" y="344">6</text>
+
+    <rect class="primary" x="28" y="368" width="178" height="40" rx="20"/>
+    <text class="white button-text" x="54" y="393">Sugerir ICE con IA</text>
+    <rect class="surface-flat" x="222" y="368" width="114" height="40" rx="20"/>
+    <text class="primary button-text" x="254" y="393">Limpiar</text>
+    <rect class="success" x="444" y="368" width="148" height="40" rx="20"/>
+    <text class="white button-text" x="474" y="393">Confirmar</text>
+  </g>
+
+  <!-- Screen 3: AI suggestion panel -->
+  <g transform="translate(56 610)">
+    <text class="text h2" x="0" y="-18">3. AiSuggestionPanel</text>
+    <rect class="surface" x="0" y="0" width="620" height="360" rx="8"/>
+    <rect class="primary-light" x="24" y="24" width="572" height="74" rx="8"/>
+    <text class="text h2" x="48" y="55">Sugerencia ICE por IA</text>
+    <text class="muted small" x="48" y="78">Revisa la propuesta antes de confirmar la tarea.</text>
+
+    <g transform="translate(24 122)">
+      <rect class="surface-flat" x="0" y="0" width="172" height="92" rx="8"/>
+      <text class="muted tiny" x="20" y="28">Impact</text>
+      <text class="text title" x="20" y="62">8</text>
+      <rect class="primary-light" x="82" y="46" width="58" height="8" rx="4"/>
+    </g>
+    <g transform="translate(224 122)">
+      <rect class="surface-flat" x="0" y="0" width="172" height="92" rx="8"/>
+      <text class="muted tiny" x="20" y="28">Confidence</text>
+      <text class="text title" x="20" y="62">7</text>
+      <rect class="primary-light" x="82" y="46" width="48" height="8" rx="4"/>
+    </g>
+    <g transform="translate(424 122)">
+      <rect class="surface-flat" x="0" y="0" width="172" height="92" rx="8"/>
+      <text class="muted tiny" x="20" y="28">Ease</text>
+      <text class="text title" x="20" y="62">6</text>
+      <rect class="primary-light" x="82" y="46" width="40" height="8" rx="4"/>
+    </g>
+
+    <rect class="success-light" x="24" y="238" width="160" height="64" rx="8"/>
+    <text class="success label" x="44" y="263">ICE total</text>
+    <text class="success title" x="44" y="290">336</text>
+
+    <rect class="surface-flat" x="208" y="238" width="388" height="64" rx="8"/>
+    <text class="muted tiny" x="228" y="263">Justificacion</text>
+    <text class="text small" x="228" y="286">Impacto alto, confianza media-alta y dificultad moderada.</text>
+
+    <rect class="surface-flat" x="360" y="316" width="102" height="34" rx="17"/>
+    <text class="primary button-text" x="386" y="338">Editar</text>
+    <rect class="primary" x="476" y="316" width="120" height="34" rx="17"/>
+    <text class="white button-text" x="501" y="338">Aceptar</text>
+  </g>
+
+  <!-- Screen 4: confirmed summary -->
+  <g transform="translate(764 610)">
+    <text class="text h2" x="0" y="-18">4. TaskConfirmedSummary</text>
+    <rect class="surface" x="0" y="0" width="620" height="360" rx="8"/>
+    <circle class="success-light" cx="310" cy="66" r="34"/>
+    <text class="success label" x="294" y="72">OK</text>
+    <text class="text h2" x="224" y="124">Tarea confirmada</text>
+    <text class="muted small" x="184" y="148">La tarea se ha anadido al listado con prioridad ICE.</text>
+
+    <rect class="surface-flat" x="72" y="180" width="476" height="96" rx="8"/>
+    <text class="text body" x="96" y="212">Preparar presentacion del curso</text>
+    <text class="muted small" x="96" y="237">Impact 8 - Confidence 7 - Ease 6</text>
+    <rect class="success-light" x="418" y="205" width="82" height="34" rx="17"/>
+    <text class="success label" x="445" y="227">336</text>
+
+    <rect class="primary" x="174" y="304" width="150" height="40" rx="20"/>
+    <text class="white button-text" x="204" y="329">Ver listado</text>
+    <rect class="surface-flat" x="340" y="304" width="150" height="40" rx="20"/>
+    <text class="primary button-text" x="365" y="329">Nueva tarea</text>
+  </g>
+
+  <!-- Connector hints -->
+  <path d="M690 320 C720 320 720 320 750 320" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M380 535 C380 570 380 570 380 600" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M690 790 C720 790 720 790 750 790" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+  <text class="muted tiny" x="694" y="306">Crear</text>
+  <text class="muted tiny" x="394" y="574">Sugerir ICE</text>
+  <text class="muted tiny" x="696" y="776">Confirmar</text>
+</svg>

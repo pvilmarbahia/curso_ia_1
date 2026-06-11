@@ -1,0 +1,49 @@
+flowchart TD
+  APP[AppShell] --> ROOT["/"]
+  ROOT --> DASH[TaskDashboardPage]
+
+  DASH --> HEADER[AppHeader]
+  DASH --> MAIN[MainContent]
+  DASH --> FEEDBACK[GlobalFeedbackRegion]
+
+  MAIN --> LIST[TaskListSection]
+  MAIN --> FORM[TaskFormPanel]
+  MAIN --> SUMMARY[TaskConfirmedSummary]
+
+  LIST --> EMPTY[TaskEmptyState]
+  LIST --> TOOLBAR[TaskListToolbar]
+  LIST --> ITEMS[TaskList]
+  TOOLBAR --> SORT[SortControl]
+  ITEMS --> CARD[TaskItemCard]
+  CARD --> DETAIL[TaskDetailInline]
+  CARD --> ACTIONS[TaskItemActions]
+
+  FORM --> CREATE[CreateTaskMode]
+  FORM --> EDIT[EditTaskMode]
+  CREATE --> FIELDS[TaskFieldsGroup]
+  EDIT --> FIELDS
+  FIELDS --> ICE[IceFieldsGroup]
+  FORM --> AI[AiSuggestionPanel]
+  FORM --> FORMACTIONS[TaskFormActions]
+
+  AI --> LOADING[AiSuggestionLoading]
+  AI --> ERROR[AiSuggestionError]
+  AI --> REVIEW[AiSuggestionReview]
+
+  SUMMARY --> CREATED[CreatedTaskCard]
+  SUMMARY --> NEXTACTIONS[SummaryActions]
+
+  FEEDBACK --> SNACKBAR[Snackbar]
+  FEEDBACK --> ALERT[Alert]
+
+  classDef route fill:#ede7f6,stroke:#5e35b1,color:#311b92;
+  classDef screen fill:#e3f2fd,stroke:#1976d2,color:#0d47a1;
+  classDef section fill:#f5f5f5,stroke:#616161,color:#212121;
+  classDef component fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
+  classDef state fill:#fff8e1,stroke:#f9a825,color:#5d4037;
+
+  class ROOT route;
+  class APP,DASH screen;
+  class HEADER,MAIN,FEEDBACK,LIST,FORM,SUMMARY section;
+  class TOOLBAR,SORT,ITEMS,CARD,DETAIL,ACTIONS,FIELDS,ICE,AI,FORMACTIONS,CREATED,NEXTACTIONS,SNACKBAR,ALERT component;
+  class EMPTY,CREATE,EDIT,LOADING,ERROR,REVIEW state;
