@@ -1,0 +1,29 @@
+name: Main merge source guard
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - edited
+
+jobs:
+  only-dev-to-main:
+    name: only-dev-to-main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require dev as source branch
+        shell: bash
+        run: |
+          source_repo="${{ github.event.pull_request.head.repo.full_name }}"
+          source_branch="${{ github.head_ref }}"
+
+          if [ "$source_repo" != "${{ github.repository }}" ] || [ "$source_branch" != "dev" ]; then
+            echo "Pull requests into main must come from ${{ github.repository }}:dev."
+            echo "Current source is $source_repo:$source_branch."
+            exit 1
+          fi
