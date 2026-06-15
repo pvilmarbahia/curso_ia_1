@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Task Runner"
+  short_description: "Ejecuta la siguiente tarea documentada"
+  default_prompt: "Use $implementation-task-runner to detect and execute the next documented implementation task."

@@ -1,0 +1,12 @@
+interface:
+  display_name: "GitHub Issue Transition"
+  short_description: "Mueve issues entre doing y done"
+  default_prompt: "Use $github-issue-transition with issue 123 and change doing."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github"
+      description: "GitHub MCP server for reading and updating issues."
+      transport: "streamable_http"
+      url: "https://api.githubcopilot.com/mcp/"
